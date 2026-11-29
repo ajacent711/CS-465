@@ -7,7 +7,7 @@ var cookieParser = require('cookie-parser');
 var logger = require('morgan');
 
 // Connect to MongoDB
-require('./app_server/models/db');
+require('./app_api/models/db');
 
 // Import routes from app_server
 var indexRouter = require('./app_server/routes/index');

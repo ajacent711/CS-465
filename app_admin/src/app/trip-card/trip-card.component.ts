@@ -1,3 +1,4 @@
+import { AuthenticationService } from '../services/authentication.service';
 import { Component, Input, Output, EventEmitter } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Router } from '@angular/router';
@@ -15,7 +16,12 @@ export class TripCardComponent {
   @Input() trip!: Trip;
   @Output() tripDeleted = new EventEmitter<string>();
 
+  public isLoggedIn(): boolean {
+    return this.authenticationService.isLoggedIn();
+  }
+
   constructor(
+    private authenticationService: AuthenticationService,
     private router: Router,
     private tripDataService: TripDataService
   ) {}

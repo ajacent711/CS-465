@@ -1,3 +1,4 @@
+import { AuthenticationService } from '../services/authentication.service';
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Router } from '@angular/router';
@@ -17,7 +18,12 @@ export class TripListingComponent implements OnInit {
   trips: Trip[] = [];
   message: string = '';
 
+  public isLoggedIn(): boolean {
+    return this.authenticationService.isLoggedIn();
+  }
+
   constructor(
+    private authenticationService: AuthenticationService,
     private tripDataService: TripDataService,
     private router: Router
   ) {}

@@ -10,10 +10,10 @@
       {{ trip.length }} only {{ trip.perPerson }} per person
     </p>
     <p class="card-text" [innerHTML]="trip.description"></p>
-    <button class="btn btn-info me-2" (click)="editTrip(trip)">
+    <button *ngIf="isLoggedIn()" class="btn btn-info me-2" (click)="editTrip(trip)">
       Edit Trip
     </button>
-    <button class="btn btn-danger" (click)="deleteTrip(trip)">
+    <button *ngIf="isLoggedIn()" class="btn btn-danger" (click)="deleteTrip(trip)">
       Delete Trip
     </button>
   </div>

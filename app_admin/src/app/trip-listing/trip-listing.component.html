@@ -1,4 +1,4 @@
-<button class="btn btn-info mb-3" (click)="addTrip()">
+<button *ngIf="isLoggedIn()" class="btn btn-info mb-3" (click)="addTrip()">
   Add Trip
 </button>
 
